@@ -1,0 +1,264 @@
+<% layout("/layouts/boilerplate") %>
+
+
+<main class="vhm-page">
+  <!-- Hero Section -->
+  <section class="vhm-hero-section">
+    <div class="container">
+      <div class="vhm-hero-shell" id="vhmHeroShell">
+        <div class="vhm-hero-glow" aria-hidden="true"></div>
+
+        <div class="row align-items-center g-4 position-relative">
+          <div class="col-lg-7">
+            <div class="vhm-pill vhm-reveal">
+              <span class="vhm-pill-dot" aria-hidden="true"></span>
+              <span>A Maverick Travel Platform</span>
+            </div>
+
+            <h1 class="vhm-hero-title vhm-reveal">
+              Stays worth the <span class="vhm-hero-accent">detour.</span>
+            </h1>
+
+            <p class="vhm-hero-sub vhm-reveal">
+              Discover handpicked cottages, city lofts, and coastal getaways with clear INR pricing, verified hosts, and honest guest reviews.
+            </p>
+
+            <!-- Search Bar -->
+            <form action="/listings" method="GET" class="vhm-search vhm-reveal">
+              <div class="vhm-search-field">
+                <svg class="vhm-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 12 3.5a6.5 6.5 0 0 1 6.5 6.5c0 5.4-6.5 11-6.5 11z" />
+                  <circle cx="12" cy="10" r="2.2" />
+                </svg>
+                <input
+                  type="text"
+                  name="q"
+                  class="vhm-search-input"
+                  placeholder="Where to next? Try Manali, Goa, Udaipur..."
+                  autocomplete="off"
+                />
+              </div>
+              <button type="submit" class="vhm-btn-primary">
+                <span>Explore Stays</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </button>
+            </form>
+
+            <!-- Quick Destination Chips -->
+            <div class="vhm-chips vhm-reveal">
+              <span class="vhm-chips-label">Trending:</span>
+              <a href="/listings?q=Manali" class="vhm-chip">Manali</a>
+              <a href="/listings?q=Goa" class="vhm-chip">Goa</a>
+              <a href="/listings?q=Udaipur" class="vhm-chip">Udaipur</a>
+              <a href="/listings?q=Rishikesh" class="vhm-chip">Rishikesh</a>
+            </div>
+          </div>
+
+          <!-- Right Visual Card -->
+          <div class="col-lg-5 vhm-reveal">
+            <div class="vhm-showcase">
+              <div class="vhm-showcase-img-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"
+                  alt="Mountain lake retreat"
+                  class="vhm-showcase-img"
+                />
+                <span class="vhm-showcase-badge">Featured Escape</span>
+              </div>
+
+              <div class="vhm-showcase-stats">
+                <div class="vhm-stat">
+                  <span class="vhm-stat-val">
+                    <%= (typeof totalListings !== "undefined" && totalListings > 0) ? totalListings + "+" : "50+" %>
+                  </span>
+                  <span class="vhm-stat-lbl">Curated Stays</span>
+                </div>
+                <div class="vhm-stat-sep" aria-hidden="true"></div>
+                <div class="vhm-stat">
+                  <span class="vhm-stat-val">&#8377; INR</span>
+                  <span class="vhm-stat-lbl">Clear Pricing</span>
+                </div>
+                <div class="vhm-stat-sep" aria-hidden="true"></div>
+                <div class="vhm-stat">
+                  <span class="vhm-stat-val">100%</span>
+                  <span class="vhm-stat-lbl">Host Direct</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Browse by Vibe -->
+  <section class="vhm-section">
+    <div class="container">
+      <div class="vhm-sec-head vhm-reveal">
+        <div>
+          <h2 class="vhm-sec-title">Browse by vibe</h2>
+          <p class="vhm-sec-sub">Pick a setting and jump straight into matching stays.</p>
+        </div>
+        <a href="/listings" class="vhm-sec-link">All listings &rarr;</a>
+      </div>
+
+      <div class="vhm-vibe-grid vhm-reveal">
+        <a href="/listings?q=mountain" class="vhm-vibe-tile">
+          <span class="vhm-vibe-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="m3 19 6.5-11 4.2 7 2.8-4.2L21 19H3z"/></svg>
+          </span>
+          <span class="vhm-vibe-name">Mountains</span>
+        </a>
+
+        <a href="/listings?q=beach" class="vhm-vibe-tile">
+          <span class="vhm-vibe-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0M12 13V6m0 0a6 6 0 0 1 6 6H6a6 6 0 0 1 6-6z"/></svg>
+          </span>
+          <span class="vhm-vibe-name">Beaches</span>
+        </a>
+
+        <a href="/listings?q=cabin" class="vhm-vibe-tile">
+          <span class="vhm-vibe-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="m4 11 8-7 8 7v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9zm6 10v-6h4v6"/></svg>
+          </span>
+          <span class="vhm-vibe-name">Cottages</span>
+        </a>
+
+        <a href="/listings?q=city" class="vhm-vibe-tile">
+          <span class="vhm-vibe-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20V7l6-3v16m0-11 6-2v13m0-8 4 1v7M2 20h20"/></svg>
+          </span>
+          <span class="vhm-vibe-name">City Lofts</span>
+        </a>
+
+        <a href="/listings?q=lake" class="vhm-vibe-tile">
+          <span class="vhm-vibe-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15c2-1.2 4-1.2 6 0s4 1.2 6 0 4-1.2 6 0M3 19c2-1.2 4-1.2 6 0s4 1.2 6 0 4-1.2 6 0M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>
+          </span>
+          <span class="vhm-vibe-name">Lakeside</span>
+        </a>
+
+        <a href="/listings?q=villa" class="vhm-vibe-tile">
+          <span class="vhm-vibe-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-5h6v5"/></svg>
+          </span>
+          <span class="vhm-vibe-name">Villas</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Stays -->
+  <section class="vhm-section">
+    <div class="container">
+      <div class="vhm-sec-head vhm-reveal">
+        <div>
+          <h2 class="vhm-sec-title">Featured stays</h2>
+          <p class="vhm-sec-sub">Fresh listings straight from the Voyago community.</p>
+        </div>
+        <a href="/listings" class="vhm-sec-link">Explore full catalogue &rarr;</a>
+      </div>
+
+      <% if (typeof featuredListings !== "undefined" && featuredListings.length > 0) { %>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+          <% for (let item of featuredListings) { %>
+            <% const imgSrc = (item.image && item.image.url) ? item.image.url : (typeof item.image === "string" && item.image.trim() ? item.image : "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80"); %>
+            <div class="col vhm-reveal">
+              <a href="/listings/<%= item._id %>" class="vhm-stay-card">
+                <div class="vhm-stay-img-wrap">
+                  <img src="<%= imgSrc %>" alt="<%= item.title %>" class="vhm-stay-img" loading="lazy" />
+                  <% if (item.country) { %>
+                    <span class="vhm-stay-pill"><%= item.country %></span>
+                  <% } %>
+                </div>
+
+                <div class="vhm-stay-body">
+                  <h3 class="vhm-stay-title"><%= item.title %></h3>
+                  <div class="vhm-stay-loc">
+                    <svg class="vhm-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+                    </svg>
+                    <span><%= item.location %></span>
+                  </div>
+
+                  <div class="vhm-stay-foot">
+                    <div class="vhm-stay-price">
+                      <strong>&#8377;<%= item.price ? item.price.toLocaleString("en-IN") : "N/A" %></strong>
+                      <span>/ night</span>
+                    </div>
+                    <span class="vhm-stay-cta">View &rarr;</span>
+                  </div>
+                </div>
+              </a>
+            </div>
+          <% } %>
+        </div>
+      <% } else { %>
+        <div class="vhm-empty vhm-reveal">
+          <p class="vhm-empty-text">No stays are live yet. Publish the first listing on Voyago.</p>
+          <a href="/listings/new" class="vhm-btn-primary">Create First Listing</a>
+        </div>
+      <% } %>
+    </div>
+  </section>
+
+  <!-- Why Voyago -->
+  <section class="vhm-section">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-md-4 vhm-reveal">
+          <div class="vhm-perk-card">
+            <div class="vhm-perk-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 7v6c0 5 3.4 8.5 8 9.8 4.6-1.3 8-4.8 8-9.8V7l-8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3 class="vhm-perk-title">Transparent INR Rates</h3>
+            <p class="vhm-perk-text">Upfront nightly prices without confusing markups or hidden checkout surprises.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4 vhm-reveal">
+          <div class="vhm-perk-card">
+            <div class="vhm-perk-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3z"/></svg>
+            </div>
+            <h3 class="vhm-perk-title">Real Guest Reviews</h3>
+            <p class="vhm-perk-text">Star ratings and candid feedback written by travellers who actually stayed there.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4 vhm-reveal">
+          <div class="vhm-perk-card">
+            <div class="vhm-perk-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            </div>
+            <h3 class="vhm-perk-title">Host in Two Minutes</h3>
+            <p class="vhm-perk-text">Add photos, set your nightly rate, and publish your property straight from the dashboard.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Host CTA Banner -->
+  <section class="vhm-section vhm-section-bottom">
+    <div class="container">
+      <div class="vhm-cta-banner vhm-reveal" id="vhmCtaBanner">
+        <div class="vhm-cta-copy">
+          <span class="vhm-cta-kicker">Host with Voyago</span>
+          <h2 class="vhm-cta-title">Have a stay travellers would remember?</h2>
+          <p class="vhm-cta-text">
+            List your cottage, apartment, or villa on Voyago and connect directly with guests looking for authentic places.
+          </p>
+        </div>
+        <div class="vhm-cta-actions">
+          <a href="/listings/new" class="vhm-btn-primary">List Your Property</a>
+          <a href="/about" class="vhm-btn-ghost">About Voyago</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+

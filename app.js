@@ -23,6 +23,7 @@ const User=require("./schema/userSchema")
 const session=require("express-session");
 const MongoStore = require("connect-mongo").default;
 const flash=require("connect-flash");
+const Listing=require("./schema/listingSchema");
 
 const passport=require("passport");
 
@@ -76,11 +77,25 @@ passport.use(new LocalStrategy(User.authenticate()));
 passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
 
+app.get("/", async (req, res, next) => {
+  try {
+    const featuredListings = await Listing.find({}).limit(4);
+    const totalListings = await Listing.countDocuments({});
+    res.render("./listings/home.ejs", { featuredListings, totalListings });
+  } catch (err) {
+    next(err);
+  }
+});
+app.get("/about", (req, res) => {
+  res.render("./listings/about.ejs");
+});
+
 app.use("/listings/:id/reviews",review);
 app.use("/listings",listing);
 app.use("/signup",signup);
 app.use("/login",login);
 app.use("/logout",logout);
+
 
 
 

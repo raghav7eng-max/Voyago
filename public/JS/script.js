@@ -174,3 +174,36 @@
     toggleBtn.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
   });
 });
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Scroll reveal
+  const revealNodes = document.querySelectorAll(".vhm-reveal");
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("vhm-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    revealNodes.forEach((node) => io.observe(node));
+  } else {
+    revealNodes.forEach((node) => node.classList.add("vhm-visible"));
+  }
+
+  // 2. Cursor spotlight inside dark hero shell
+  const heroShell = document.getElementById("vhmHeroShell");
+  if (heroShell) {
+    heroShell.addEventListener("mousemove", (e) => {
+      const rect = heroShell.getBoundingClientRect();
+      heroShell.style.setProperty("--vhm-mx", `${e.clientX - rect.left}px`);
+      heroShell.style.setProperty("--vhm-my", `${e.clientY - rect.top}px`);
+    });
+  }
+});
