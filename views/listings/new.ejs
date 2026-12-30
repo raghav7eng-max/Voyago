@@ -1,0 +1,187 @@
+<%- layout('./layouts/boilerplate') %>
+
+<section class="voyago-form-page py-3">
+  <div class="container-fluid px-3 px-md-4">
+
+    <!-- Top Back Button -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <a href="/listings" class="btn voyago-btn-back">
+        <svg class="voyago-back-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+        </svg>
+        <span>Back to listings</span>
+      </a>
+    </div>
+
+    <!-- Full-Width Split Form Card -->
+    <div class="card voyago-form-card border-0 overflow-hidden">
+      <div class="row g-0">
+
+        <!-- Left Brand Panel -->
+        <div class="col-lg-4 voyago-form-aside d-flex flex-column justify-content-between p-4 p-xl-5">
+          <div>
+            <span class="voyago-aside-badge">Host on Voyago</span>
+            <h1 class="voyago-aside-title mt-3 mb-3">Create a new listing</h1>
+            <p class="voyago-aside-text mb-4">
+              Share your stay with travellers. A clear title, crisp photo, and honest description help your listing stand out.
+            </p>
+          </div>
+
+          <!-- Animated Interactive Voyago Logo -->
+<div class="voyago-aside-brand-stage my-4" id="voyagoAsideLogo" role="button" tabindex="0" aria-label="Interactive Voyago logo">
+  <div class="voyago-aside-emblem">
+    <span class="voyago-orbit-ring"></span>
+    <span class="voyago-orbit-ring-inner"></span>
+    <div class="voyago-aside-plane-badge">
+      <svg class="voyago-aside-plane" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+      </svg>
+    </div>
+  </div>
+  <div class="voyago-aside-wordmark-wrap text-center">
+    <span class="voyago-aside-wordmark">VOYAGO</span>
+    <span class="voyago-aside-submark">a Maverick product</span>
+  </div>
+</div>
+
+
+          <ul class="voyago-aside-tips list-unstyled mb-0">
+            <li>
+              <span class="voyago-tip-dot"></span>
+              <span>Use a high-resolution landscape image URL for the best card crop.</span>
+            </li>
+            <li>
+              <span class="voyago-tip-dot"></span>
+              <span>Set a competitive per-night rate in INR.</span>
+            </li>
+            <li>
+              <span class="voyago-tip-dot"></span>
+              <span>Include both city/region and country for easy discovery.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right Form Panel -->
+        <div class="col-lg-8">
+          <div class="p-4 p-xl-5">
+            <h2 class="voyago-form-heading mb-1">Listing details</h2>
+            <p class="voyago-form-subtext mb-4">Fill in the details below to publish your property.</p>
+
+            <form action="/listings/new" method="post" class="needs-validation">
+              <div class="row g-3">
+
+                <!-- Title -->
+                <div class="col-12">
+                  <label for="tlt" class="form-label voyago-form-label">Title</label>
+                  <input
+                    type="text"
+                    name="title"
+                    id="tlt"
+                    class="form-control voyago-input"
+                    placeholder="e.g., Cozy Pinewood Cottage in Manali"
+                    minlength="4"
+                    maxlength="200"
+                    required
+                  >
+                  <div class="valid-feedback">Title looks good!</div>
+                  <div class="invalid-feedback">Title must be between 4 and 200 characters.</div>
+                </div>
+
+                <!-- Description -->
+                <div class="col-12">
+                  <label for="desc" class="form-label voyago-form-label">Description</label>
+                  <textarea
+                    name="description"
+                    id="desc"
+                    rows="4"
+                    class="form-control voyago-input"
+                    placeholder="Describe the space, views, amenities, and nearby attractions..."
+                    minlength="50"
+                    maxlength="500"
+                    required
+                  ></textarea>
+                  <div class="valid-feedback">Description looks good!</div>
+                  <div class="invalid-feedback">Please enter a description (minimum 50 characters,maximum 500 characters).</div>
+                </div>
+
+                <!-- Image URL -->
+                <div class="col-12">
+                  <label for="img" class="form-label voyago-form-label">Image URL</label>
+                  <input
+                    type="text"
+                    name="image"
+                    id="img"
+                    class="form-control voyago-input"
+                    placeholder="https://images.unsplash.com/..."
+                  >
+                  <div class="valid-feedback">Optional — default image will be used if left blank.</div>
+                </div>
+
+
+
+                <!-- Price -->
+                <div class="col-md-4">
+                  <label for="prc" class="form-label voyago-form-label">Price / night</label>
+                  <div class="input-group has-validation">
+                    <span class="input-group-text voyago-input-addon">&#8377;</span>
+                    <input
+                      type="number"
+                      name="price"
+                      id="prc"
+                      class="form-control voyago-input"
+                      placeholder="3500"
+                      min="1"
+                      required
+                    >
+                    <div class="valid-feedback">Price looks good!</div>
+                    <div class="invalid-feedback">Please enter a valid price.</div>
+                  </div>
+                </div>
+
+                <!-- Location -->
+                <div class="col-md-4">
+                  <label for="loc" class="form-label voyago-form-label">Location</label>
+                  <input
+                    type="text"
+                    name="location"
+                    id="loc"
+                    class="form-control voyago-input"
+                    placeholder="e.g. Jaipur, Rajasthan"
+                    required
+                  >
+                  <div class="valid-feedback">Location looks good!</div>
+                  <div class="invalid-feedback">Please enter a location.</div>
+                </div>
+
+                <!-- Country -->
+                <div class="col-md-4">
+                  <label for="cnt" class="form-label voyago-form-label">Country</label>
+                  <input
+                    type="text"
+                    name="country"
+                    id="cnt"
+                    class="form-control voyago-input"
+                    placeholder="e.g. India"
+                    required
+                  >
+                  <div class="valid-feedback">Country looks good!</div>
+                  <div class="invalid-feedback">Please enter a country.</div>
+                </div>
+
+              </div>
+
+              <!-- Submit Action -->
+              <div class="voyago-form-actions d-flex justify-content-end align-items-center gap-2 mt-4 pt-3">
+                <a href="/listings" class="btn voyago-btn-cancel">Cancel</a>
+                <button type="submit" class="btn voyago-btn-primary px-4">Create</button>
+              </div>
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>

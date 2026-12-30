@@ -1,0 +1,169 @@
+<%- layout('./layouts/boilerplate') %>
+
+<section class="voyago-form-page py-3">
+  <div class="container-fluid px-3 px-md-4">
+
+    <!-- Top Back Button -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <a href="/listings/<%= data._id %>" class="btn voyago-btn-back">
+        <svg class="voyago-back-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+        </svg>
+        <span>Back to listing</span>
+      </a>
+    </div>
+
+    <!-- Full-Width Split Form Card -->
+    <div class="card voyago-form-card border-0 overflow-hidden">
+      <div class="row g-0">
+
+        <!-- Left Preview & Info Panel -->
+        <div class="col-lg-4 voyago-form-aside d-flex flex-column justify-content-between p-4 p-xl-5">
+          <div>
+            <span class="voyago-aside-badge">Edit Mode</span>
+            <h1 class="voyago-aside-title mt-3 mb-2">Edit your listing</h1>
+            <p class="voyago-aside-text mb-4">
+              Update your property details, pricing, or cover image. Changes apply immediately once saved.
+            </p>
+          </div>
+
+          <!-- Current Listing Preview -->
+          <div class="voyago-edit-preview">
+            <span class="voyago-preview-label">Current cover image</span>
+            <div class="voyago-edit-preview-img-wrap mt-2">
+              <img
+                src="<%= data.image %>"
+                alt="<%= data.title %>"
+                class="voyago-edit-preview-img"
+              >
+            </div>
+            <div class="voyago-edit-preview-meta mt-2">
+              <p class="voyago-preview-title text-truncate mb-0"><%= data.title %></p>
+              <p class="voyago-preview-loc text-truncate mb-0">
+                <%= data.location %>, <%= data.country %>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Form Panel -->
+        <div class="col-lg-8">
+          <div class="p-4 p-xl-5">
+            <h2 class="voyago-form-heading mb-1">Update listing details</h2>
+            <p class="voyago-form-subtext mb-4">Modify any field below and save your changes.</p>
+
+            <form action="/listings/edit/<%= data._id %>?_method=PUT" method="post" class="needs-validation" novalidate>
+              <div class="row g-3">
+
+                <!-- Title -->
+                <div class="col-12">
+                  <label for="tlt" class="form-label voyago-form-label">Title</label>
+                  <input
+                    type="text"
+                    name="title"
+                    id="tlt"
+                    class="form-control voyago-input"
+                    value="<%= data.title %>"
+                    minlength="4"
+                    maxlength="200"
+                    required
+                  >
+                  <div class="valid-feedback">Title looks good!</div>
+                  <div class="invalid-feedback">Title must be between 4 and 200 characters.</div>
+                </div>
+
+                <!-- Description -->
+                <div class="col-12">
+                  <label for="desc" class="form-label voyago-form-label">Description</label>
+                  <textarea
+                    name="description"
+                    id="desc"
+                    rows="4"
+                    class="form-control voyago-input"
+                    minlength="50"
+                    maxlength="500"
+                    required
+                  ><%= data.description %></textarea>
+                  <div class="valid-feedback">Description looks good!</div>
+                  <div class="invalid-feedback">Please enter a description (minimum 50 characters,maximum 500 characters).</div>
+                </div>
+
+                <!-- Image URL -->
+                <div class="col-12">
+                  <label for="img" class="form-label voyago-form-label">Image URL</label>
+                  <input
+                    type="text"
+                    name="image"
+                    id="img"
+                    class="form-control voyago-input"
+                    value="<%= data.image %>"
+                  >
+                  <div class="valid-feedback">Optional — default image will be used if left blank.</div>
+                </div>
+
+                <!-- Price -->
+                <div class="col-md-4">
+                  <label for="prc" class="form-label voyago-form-label">Price / night</label>
+                  <div class="input-group has-validation">
+                    <span class="input-group-text voyago-input-addon">&#8377;</span>
+                    <input
+                      type="number"
+                      name="price"
+                      id="prc"
+                      class="form-control voyago-input"
+                      value="<%= data.price %>"
+                      min="1"
+                      required
+                    >
+                    <div class="valid-feedback">Price looks good!</div>
+                    <div class="invalid-feedback">Please enter a valid price.</div>
+                  </div>
+                </div>
+
+                <!-- Location -->
+                <div class="col-md-4">
+                  <label for="loc" class="form-label voyago-form-label">Location</label>
+                  <input
+                    type="text"
+                    name="location"
+                    id="loc"
+                    class="form-control voyago-input"
+                    value="<%= data.location %>"
+                    required
+                  >
+                  <div class="valid-feedback">Location looks good!</div>
+                  <div class="invalid-feedback">Please enter a location.</div>
+                </div>
+
+                <!-- Country -->
+                <div class="col-md-4">
+                  <label for="cnt" class="form-label voyago-form-label">Country</label>
+                  <input
+                    type="text"
+                    name="country"
+                    id="cnt"
+                    class="form-control voyago-input"
+                    value="<%= data.country %>"
+                    required
+                  >
+                  <div class="valid-feedback">Country looks good!</div>
+                  <div class="invalid-feedback">Please enter a country.</div>
+                </div>
+
+              </div>
+
+              <!-- Submit Action -->
+              <div class="voyago-form-actions d-flex justify-content-end align-items-center gap-2 mt-4 pt-3">
+                <a href="/listings/<%= data._id %>" class="btn voyago-btn-cancel">Cancel</a>
+                <button type="submit" class="btn voyago-btn-primary px-4">Save Changes</button>
+              </div>
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>

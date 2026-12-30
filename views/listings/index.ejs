@@ -1,0 +1,64 @@
+<%- layout('./layouts/boilerplate') %>
+<body>
+<section class="voyago-page py-3">
+  <div class="container-fluid px-3 px-md-4">
+
+    <!-- Page Header -->
+    <div class="voyago-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div>
+        <h1 class="voyago-heading mb-0">Explore Stays</h1>
+        <p class="voyago-subheading mb-0">
+          <%= data.length %> curated listings on Voyago
+        </p>
+
+    <!-- 4-Column Listings Grid -->
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+      <% for (let el of data) { %>
+        <div class="col">
+          <article class="card voyago-card h-100 border-0">
+            
+            <!-- Hero Image -->
+            <div class="voyago-img-wrap">
+              <img
+                src="<%= el.image %>"
+                alt="<%= el.title %>"
+                class="voyago-card-img"
+                loading="lazy"
+              >
+              <span class="voyago-country-badge"><%= el.country %></span>
+            </div>
+
+            <!-- Card Body -->
+            <div class="card-body voyago-card-body d-flex flex-column px-2 pt-2 pb-1">
+              <h2 class="voyago-card-title text-truncate mb-1" title="<%= el.title %>">
+                <%= el.title %>
+              </h2>
+
+              <!-- Location & Country -->
+              <p class="voyago-card-location text-truncate mb-2">
+                <svg class="voyago-pin-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
+                </svg>
+                <span><%= el.location %>, <%= el.country %></span>
+              </p>
+
+              <!-- Price & Link -->
+              <div class="d-flex justify-content-between align-items-baseline mt-auto pt-1 voyago-card-footer">
+                <p class="voyago-price mb-0">
+                  &#8377;<%= el.price != null ? Number(el.price).toLocaleString("en-IN") : el.price %>
+                  <span class="voyago-price-unit">/ night</span>
+                </p>
+                <a href="/listings/<%= el._id %>" class="voyago-details-link stretched-link">
+                  Show Details
+                </a>
+              </div>
+            </div>
+
+          </article>
+        </div>
+      <% } %>
+    </div>
+
+  </div>
+</section>
+</body>

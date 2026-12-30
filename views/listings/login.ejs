@@ -1,0 +1,53 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="voyago-auth-wrapper">
+  <div class="voyago-card">
+    <div class="voyago-brand">
+      <h2>Voyago</h2>
+      <p>Welcome back! Log in to plan your next trip.</p>
+    </div>
+
+    <form action="/login" method="post" class="needs-validation">
+      <div class="voyago-form-group">
+        <label for="usr">Username</label>
+        <input
+          type="text"
+          name="username"
+          id="usr"
+          placeholder="Enter your username"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      <div class="voyago-form-group">
+        <label for="psw">Password</label>
+        <div class="voyago-input-wrap">
+          <input
+            type="password"
+            name="password"
+            id="psw"
+            class="voyago-password-input"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          />
+          <button
+            type="button"
+            class="voyago-toggle-psw"
+            id="togglePassword"
+            aria-label="Show password"
+          >
+            Show
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="voyago-submit-btn">Log in</button>
+    </form>
+
+    <div class="voyago-footer-link">
+      New to Voyago? <a href="/signup">Create an account</a>
+    </div>
+  </div>
+</div>

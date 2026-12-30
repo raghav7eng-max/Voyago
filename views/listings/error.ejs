@@ -1,0 +1,130 @@
+<%- layout('./layouts/boilerplate') %>
+
+ <%
+  let errHeading = "Flight Interrupted";
+  let errTag = "System Alert";
+  if (status === 400) {
+    errHeading = "Invalid Request";
+    errTag = "Validation Error";
+  } else if (status === 401 || status === 403) {
+    errHeading = "Restricted Airspace";
+    errTag = "Access Denied";
+  } else if (status === 404) {
+    errHeading = "Destination Not Found";
+    errTag = "Missing Resource";
+  } else if (status >= 500) {
+    errHeading = "Unexpected Turbulence";
+    errTag = "Server Error";
+  }
+%>
+
+<section class="voyago-errpage-wrap d-flex align-items-center justify-content-center py-4 px-3">
+  <div class="voyago-errpage-card" id="voyagoErrCard">
+
+    <!-- Interactive Dark Top Banner with Mouse Spotlight -->
+    <div class="voyago-errpage-hero" id="voyagoErrHero">
+      <div class="voyago-errpage-spotlight" aria-hidden="true"></div>
+
+      <!-- Status Pill + Live Beacon -->
+      <div class="d-flex justify-content-between align-items-center mb-3 position-relative">
+        <span class="voyago-errpage-pill">
+          <span class="voyago-errpage-beacon"></span>
+          <span><%= errTag %></span>
+        </span>
+        <span class="voyago-errpage-code-chip">HTTP <%= status %></span>
+      </div>
+
+      <!-- Interactive Turbulence Emblem + Status Code -->
+      <div class="d-flex flex-column flex-sm-row align-items-center gap-4 position-relative my-2">
+        <button
+          type="button"
+          class="voyago-errpage-emblem"
+          id="voyagoErrPlaneBtn"
+          title="Click to stabilise flight"
+          aria-label="Interactive error plane icon"
+        >
+          <span class="voyago-errpage-ring voyago-errpage-ring-1"></span>
+          <span class="voyago-errpage-ring voyago-errpage-ring-2"></span>
+          <span class="voyago-errpage-plane-circle">
+            <svg class="voyago-errpage-plane-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+            </svg>
+          </span>
+        </button>
+
+        <div class="text-center text-sm-start">
+          <div class="voyago-errpage-status" id="voyagoErrStatus" data-status="<%= status %>">
+            <%= status %>
+          </div>
+          <h1 class="voyago-errpage-title mb-1"><%= errHeading %></h1>
+          <p class="voyago-errpage-hint mb-0" id="voyagoErrHint">
+            Click the aircraft icon to run a quick check
+          </p>
+        </div>
+      </div>
+
+      <!-- Animated Signal Wave -->
+      <svg class="voyago-errpage-wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          class="voyago-errpage-wave-path"
+          d="M0 14 Q 25 2, 50 14 T 100 14 T 150 14 T 200 14 T 250 14 T 300 14 T 350 14 T 400 14"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </svg>
+    </div>
+
+    <!-- Ticket Perforation Divider -->
+    <div class="voyago-errpage-divider" aria-hidden="true">
+      <span class="voyago-errpage-notch voyago-errpage-notch-left"></span>
+      <span class="voyago-errpage-dashes"></span>
+      <span class="voyago-errpage-notch voyago-errpage-notch-right"></span>
+    </div>
+
+    <!-- White Details Body -->
+    <div class="voyago-errpage-body">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="voyago-errpage-label">Error Details</span>
+        <button
+          type="button"
+          class="voyago-errpage-copy-btn"
+          id="voyagoErrCopyBtn"
+          data-copy="Status <%= status %>: <%= message %>"
+        >
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+            <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+          </svg>
+          <span id="voyagoErrCopyText">Copy</span>
+        </button>
+      </div>
+
+      <!-- Server Error Message Box -->
+      <div class="voyago-errpage-msg-box" role="alert">
+        <span class="voyago-errpage-msg-icon" aria-hidden="true">!</span>
+        <p class="voyago-errpage-msg-text mb-0"><%= message %></p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <a href="/listings" class="voyago-errpage-btn-primary">
+          <span>Explore Listings</span>
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
+          </svg>
+        </a>
+
+        <button type="button" class="voyago-errpage-btn-secondary" id="voyagoErrBackBtn">
+          Go Back
+        </button>
+
+        <button type="button" class="voyago-errpage-btn-ghost" id="voyagoErrRetryBtn">
+          Try Again
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>

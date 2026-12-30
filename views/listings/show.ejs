@@ -1,0 +1,263 @@
+<%- layout('./layouts/boilerplate') %>
+<body>
+<%
+  const reviewsList = Array.isArray(data.reviews) ? data.reviews : [];
+  const totalReviews = reviewsList.length;
+  const avgRating = totalReviews
+    ? (reviewsList.reduce((sum, r) => sum + Number(r.rating || 0), 0) / totalReviews).toFixed(1)
+    : null;
+  const ownerName = data.owner && data.owner.username ? data.owner.username : "Host";
+%>
+
+<section class="voyago-detail-page py-3">
+  <div class="container-fluid px-3 px-md-4">
+
+    <!-- Top Navigation Bar -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <a href="/listings" class="btn voyago-btn-back">
+        <svg class="voyago-back-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+        </svg>
+        <span>Back to listings</span>
+      </a>
+    </div>
+
+    <!-- Full-Width Detail Card -->
+    <article class="card voyago-detail-card border-0 overflow-hidden">
+      <div class="row g-0">
+
+        <!-- Hero Image Column (Main Attraction) -->
+        <div class="col-lg-7 col-xl-8">
+          <div class="voyago-detail-img-wrap h-100">
+            <img
+              src="<%= data.image %>"
+              alt="<%= data.title %>"
+              class="voyago-detail-img"
+            >
+            <span class="voyago-detail-country-pill"><%= data.country %></span>
+          </div>
+        </div>
+
+        <!-- Listing Details Column -->
+        <div class="col-lg-5 col-xl-4">
+          <div class="voyago-detail-body d-flex flex-column h-100 p-4">
+
+            <!-- Formatted Owner Badge -->
+            <div class="vrev-owner-chip mb-3">
+              <span class="vrev-owner-avatar" aria-hidden="true">
+                <%= ownerName.charAt(0).toUpperCase() %>
+              </span>
+              <div class="vrev-owner-meta">
+                <span class="vrev-owner-label">Owned by</span>
+                <span class="vrev-owner-name"><%= ownerName %></span>
+              </div>
+            </div>
+
+            <!-- Location Eyebrow -->
+            <p class="voyago-detail-location mb-2">
+              <svg class="voyago-pin-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
+              </svg>
+              <span><%= data.location %>, <%= data.country %></span>
+            </p>
+
+            <!-- Title -->
+            <h1 class="voyago-detail-title mb-3"><%= data.title %></h1>
+
+            <!-- Price Highlight Box -->
+            <div class="voyago-price-banner d-flex align-items-baseline justify-content-between mb-4">
+              <div>
+                <span class="voyago-detail-price">
+                  &#8377;<%= data.price != null ? Number(data.price).toLocaleString("en-IN") : data.price %>
+                </span>
+                <span class="voyago-detail-price-unit">/ night</span>
+              </div>
+              <span class="voyago-price-tag">Voyago Stay</span>
+            </div>
+
+            <!-- Description -->
+            <div class="voyago-detail-section mb-4">
+              <h2 class="voyago-section-label mb-2">About this stay</h2>
+              <p class="voyago-detail-desc mb-0"><%= data.description %></p>
+            </div>
+
+            <!-- Structured Location Meta -->
+            <div class="row g-2 mb-4">
+              <div class="col-6">
+                <div class="voyago-meta-box">
+                  <span class="voyago-meta-label">Location</span>
+                  <span class="voyago-meta-value"><%= data.location %></span>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="voyago-meta-box">
+                  <span class="voyago-meta-label">Country</span>
+                  <span class="voyago-meta-value"><%= data.country %></span>
+                </div>
+              </div>
+            </div>
+
+            <% if (currUser && currUser._id.equals(data.owner._id)) { %>
+            <!-- Action Buttons (Pinned to Bottom) -->
+            <div class="voyago-detail-actions d-flex gap-2 mt-auto pt-3">
+              <a href="/listings/edit/<%= data._id %>" class="btn voyago-btn-primary flex-fill text-center">
+                Edit Listing
+              </a>
+              <form
+                action="/listings/delete/<%= data._id %>?_method=DELETE"
+                method="post"
+                class="flex-fill m-0"
+              >
+                <button type="submit" class="btn voyago-btn-delete w-100">
+                  Delete
+                </button>
+              </form>
+            </div>
+            <% } %>
+
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- ===== Reviews Section ===== -->
+    <section class="vrev-section mt-3" aria-label="Guest Reviews">
+
+      <!-- Reviews Header Bar -->
+      <div class="vrev-header">
+        <div class="vrev-header-left">
+          <h2 class="vrev-title">Guest Reviews</h2>
+          <span class="vrev-count-pill"><%= totalReviews %> <%= totalReviews === 1 ? "review" : "reviews" %></span>
+        </div>
+
+        <% if (avgRating) { %>
+          <div class="vrev-avg-pill" aria-label="Average rating <%= avgRating %> out of 5">
+            <svg class="vrev-avg-star" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.5l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.39l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.5z"/>
+            </svg>
+            <span class="vrev-avg-score"><%= avgRating %></span>
+            <span class="vrev-avg-max">/ 5</span>
+          </div>
+        <% } %>
+      </div>
+
+      <!-- Write a Review Form (Logged-in Users Only) -->
+      <% if (currUser) { %>
+      <div class="vrev-form-card">
+        <form action="/listings/<%= data._id %>/reviews" method="post" class="vrev-form">
+          <div class="vrev-form-top">
+            <div>
+              <h3 class="vrev-form-heading">Leave a Review</h3>
+              <p class="vrev-form-sub">Select a star rating and share your experience.</p>
+            </div>
+
+            <!-- Interactive Star Rating Input -->
+            <div class="vrev-rating-field">
+              <span class="vrev-rating-label">Your Rating</span>
+              <div class="vrev-star-picker" role="radiogroup" aria-label="Select star rating">
+                <% for (let r = 5; r >= 1; r--) { %>
+                  <input
+                    type="radio"
+                    name="rating"
+                    id="vrev-rate-<%= r %>"
+                    value="<%= r %>"
+                    class="vrev-star-radio"
+                    <%= r === 5 ? "required" : "" %>
+                  >
+                  <label for="vrev-rate-<%= r %>" class="vrev-star-label" title="<%= r %> star<%= r > 1 ? 's' : '' %>">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 2.5l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.39l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.5z"/>
+                    </svg>
+                  </label>
+                <% } %>
+              </div>
+            </div>
+          </div>
+
+          <div class="vrev-form-body">
+            <label for="vrev-comment" class="visually-hidden">Comments</label>
+            <textarea
+              name="comment"
+              id="vrev-comment"
+              rows="2"
+              maxlength="500"
+              class="vrev-textarea"
+              placeholder="What stood out about this stay?"
+              required
+            ></textarea>
+            <button type="submit" class="vrev-submit-btn">Post Review</button>
+          </div>
+        </form>
+      </div>
+      <% } %>
+
+      <!-- Rendered Review Cards (Tight Grid) -->
+      <% if (totalReviews > 0) { %>
+        <div class="vrev-grid">
+          <% for (let el of reviewsList) {
+            const reviewerName = el.author && el.author.username ? el.author.username : "Guest";
+            const starCount = Math.max(0, Math.min(5, Math.round(Number(el.rating) || 0)));
+          %>
+            <article class="vrev-card">
+              <div class="vrev-card-top">
+                <div class="vrev-author">
+                  <span class="vrev-author-avatar" aria-hidden="true">
+                    <%= reviewerName.charAt(0).toUpperCase() %>
+                  </span>
+                  <div class="vrev-author-meta">
+                    <span class="vrev-author-name"><%= reviewerName %></span>
+                    <% if (el.created_at) { %>
+                      <span class="vrev-card-date">
+                        <%= new Date(el.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) %>
+                      </span>
+                    <% } %>
+                  </div>
+                </div>
+
+                <% if (currUser && el.author && currUser._id.equals(el.author._id)) { %>
+                  <form
+                    action="/listings/<%= data._id %>/reviews/<%= el._id %>?_method=DELETE"
+                    method="post"
+                    class="vrev-del-form"
+                  >
+                    <button type="submit" class="vrev-del-btn" aria-label="Delete review" title="Delete review">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                        <path d="M10 11v6"/>
+                        <path d="M14 11v6"/>
+                        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+                      </svg>
+                    </button>
+                  </form>
+                <% } %>
+              </div>
+
+              <!-- Star Rating Display -->
+              <div class="vrev-card-stars" aria-label="Rated <%= starCount %> out of 5 stars">
+                <div class="vrev-stars-row">
+                  <% for (let i = 1; i <= 5; i++) { %>
+                    <svg class="vrev-star-icon <%= i <= starCount ? 'vrev-star-filled' : 'vrev-star-empty' %>" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 2.5l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.39l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.5z"/>
+                    </svg>
+                  <% } %>
+                </div>
+                <span class="vrev-rating-num"><%= starCount %>.0</span>
+              </div>
+
+              <p class="vrev-comment"><%= el.comment %></p>
+            </article>
+          <% } %>
+        </div>
+      <% } else { %>
+        <div class="vrev-empty">
+          <p class="vrev-empty-text">No reviews yet. Be the first to share your stay experience.</p>
+        </div>
+      <% } %>
+
+    </section>
+
+  </div>
+</section>
+</body>
