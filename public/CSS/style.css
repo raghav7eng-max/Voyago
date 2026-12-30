@@ -3848,3 +3848,975 @@ body {
     animation: none;
   }
 }
+
+
+
+
+
+
+
+
+
+/* 
+login */
+
+/* =========================================================
+   Voyago Login Page — Strictly Isolated (vlg- prefix only)
+   ========================================================= */
+
+.vlg-page {
+  min-height: calc(100vh - 150px);
+  background-color: var(--voyago-bg, #e6e8ec);
+  display: flex;
+  align-items: center;
+  padding: 2rem 0;
+}
+
+.vlg-shell {
+  width: 100%;
+  max-width: 860px;
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  background-color: var(--voyago-surface, #ffffff);
+  border: 1px solid var(--voyago-border, #d4d8df);
+  border-radius: 22px;
+  box-shadow: 0 22px 50px rgba(17, 24, 39, 0.12);
+  overflow: hidden;
+  animation: vlgCardEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ===== Left Brand Panel ===== */
+.vlg-aside {
+  position: relative;
+  background: radial-gradient(circle at top right, rgba(214, 59, 76, 0.26), transparent 60%),
+    var(--voyago-ink, #181a1f);
+  color: #ffffff;
+  padding: 2.25rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  overflow: hidden;
+}
+
+.vlg-aside-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at bottom left, rgba(214, 59, 76, 0.14), transparent 55%);
+}
+
+.vlg-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: auto;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.vlg-emblem {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vlg-ring-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 255, 255, 0.28);
+  animation: vlgOrbitCW 16s linear infinite;
+  transition: border-color 0.3s ease;
+}
+
+.vlg-ring-outer::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--voyago-primary, #d63b4c);
+  transform: translateX(-50%);
+}
+
+.vlg-ring-inner {
+  position: absolute;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  animation: vlgOrbitCCW 22s linear infinite;
+}
+
+.vlg-plane-badge {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: var(--voyago-primary, #d63b4c);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    0 10px 24px rgba(214, 59, 76, 0.38);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vlg-plane-svg {
+  width: 30px;
+  height: 30px;
+  transform: rotate(45deg);
+  animation: vlgFloat 3.2s ease-in-out infinite;
+}
+
+.vlg-stage:hover .vlg-emblem,
+.vlg-stage:focus-visible .vlg-emblem {
+  transform: scale(1.06);
+}
+
+.vlg-stage:hover .vlg-ring-outer {
+  border-color: rgba(214, 59, 76, 0.7);
+  animation-duration: 6s;
+}
+
+.vlg-stage.vlg-flying .vlg-plane-svg {
+  animation: vlgTakeoff 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.vlg-wordmark-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  text-align: center;
+}
+
+.vlg-wordmark {
+  font-size: 1.05rem;
+  font-weight: 750;
+  letter-spacing: 0.24em;
+  color: #ffffff;
+}
+
+.vlg-submark {
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  color: #aeb7c4;
+}
+
+.vlg-highlights {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: auto 0 0;
+  padding: 0.9rem 1rem;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.82rem;
+  color: #d7dde6;
+}
+
+.vlg-highlights li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.vlg-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: rgba(214, 59, 76, 0.24);
+  color: #ff7a87;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Right Form Panel ===== */
+.vlg-form-pane {
+  padding: 2.35rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.vlg-head {
+  margin-bottom: 1.45rem;
+}
+
+.vlg-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--voyago-primary, #d63b4c);
+  background-color: rgba(214, 59, 76, 0.09);
+  border: 1px solid rgba(214, 59, 76, 0.22);
+  padding: 0.25rem 0.72rem;
+  border-radius: var(--voyago-radius-pill, 999px);
+  margin-bottom: 0.65rem;
+}
+
+.vlg-title {
+  font-size: 1.65rem;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  color: var(--voyago-ink, #181a1f);
+  margin: 0 0 0.25rem;
+}
+
+.vlg-subtitle {
+  font-size: 0.9rem;
+  color: var(--voyago-muted, #5f6672);
+  margin: 0;
+}
+
+/* Form Controls */
+.vlg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.vlg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.vlg-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--voyago-ink, #181a1f);
+  margin: 0;
+}
+
+.vlg-input-box {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.vlg-field-icon {
+  position: absolute;
+  left: 0.9rem;
+  top: 0.78rem;
+  width: 17px;
+  height: 17px;
+  color: var(--voyago-muted, #5f6672);
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.vlg-input {
+  width: 100%;
+  height: 44px;
+  background-color: var(--voyago-surface-subtle, #f4f5f7);
+  border: 1px solid var(--voyago-border, #d4d8df);
+  border-radius: 12px;
+  padding: 0.55rem 0.9rem 0.55rem 2.55rem;
+  font-size: 0.93rem;
+  color: var(--voyago-ink, #181a1f);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vlg-input-psw {
+  padding-right: 4.1rem;
+}
+
+.vlg-input::placeholder {
+  color: #8c939e;
+}
+
+.vlg-input:focus {
+  outline: none;
+  background-color: var(--voyago-surface, #ffffff);
+  border-color: var(--voyago-primary, #d63b4c);
+  box-shadow: 0 0 0 3px rgba(214, 59, 76, 0.14);
+}
+
+.vlg-input-box:focus-within .vlg-field-icon {
+  color: var(--voyago-primary, #d63b4c);
+}
+
+/* Bootstrap .was-validated integration */
+.was-validated .vlg-input:invalid {
+  border-color: #dc3545;
+  background-color: #fff8f8;
+}
+
+.was-validated .vlg-input:valid {
+  border-color: #198754;
+}
+
+.vlg-feedback {
+  width: 100%;
+  font-size: 0.78rem;
+  margin-top: 0.28rem;
+}
+
+/* Password Toggle Button */
+.vlg-toggle-btn {
+  position: absolute;
+  right: 0.45rem;
+  top: 0.42rem;
+  height: 30px;
+  padding: 0 0.65rem;
+  border: 1px solid var(--voyago-border, #d4d8df);
+  border-radius: 8px;
+  background-color: var(--voyago-surface, #ffffff);
+  color: var(--voyago-muted, #5f6672);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.vlg-toggle-btn:hover,
+.vlg-toggle-btn:focus-visible {
+  outline: none;
+  color: var(--voyago-primary, #d63b4c);
+  border-color: var(--voyago-primary, #d63b4c);
+}
+
+/* Submit Button */
+.vlg-submit {
+  margin-top: 0.35rem;
+  width: 100%;
+  height: 45px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--voyago-primary, #d63b4c);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--voyago-radius-pill, 999px);
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(214, 59, 76, 0.28);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vlg-submit svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s ease;
+}
+
+.vlg-submit:hover,
+.vlg-submit:focus-visible {
+  outline: none;
+  background-color: var(--voyago-primary-hover, #b52d3c);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(214, 59, 76, 0.36);
+}
+
+.vlg-submit:hover svg {
+  transform: translateX(3px);
+}
+
+/* Bottom Signup Prompt */
+.vlg-switch {
+  margin-top: 1.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--voyago-border, #d4d8df);
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--voyago-muted, #5f6672);
+}
+
+.vlg-switch-link {
+  color: var(--voyago-primary, #d63b4c);
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 0.25rem;
+}
+
+.vlg-switch-link:hover {
+  color: var(--voyago-primary-hover, #b52d3c);
+  text-decoration: underline;
+}
+
+/* Keyframes */
+@keyframes vlgCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes vlgOrbitCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes vlgOrbitCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes vlgFloat {
+  0%, 100% { transform: rotate(45deg) translateY(0); }
+  50% { transform: rotate(45deg) translateY(-4px); }
+}
+
+@keyframes vlgTakeoff {
+  0% {
+    transform: rotate(45deg) translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  45% {
+    transform: rotate(45deg) translate(0, -44px) scale(0.85);
+    opacity: 0;
+  }
+  50% {
+    transform: rotate(45deg) translate(0, 44px) scale(0.85);
+    opacity: 0;
+  }
+  100% {
+    transform: rotate(45deg) translate(0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 767.98px) {
+  .vlg-shell {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+  }
+
+  .vlg-aside {
+    padding: 1.6rem 1.25rem;
+  }
+
+  .vlg-highlights {
+    display: none;
+  }
+
+  .vlg-form-pane {
+    padding: 1.75rem 1.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vlg-shell,
+  .vlg-ring-outer,
+  .vlg-ring-inner,
+  .vlg-plane-svg {
+    animation: none;
+  }
+}
+
+
+/* =========================================================
+   Voyago Signup Page — Strictly Isolated (vsg- prefix only)
+   ========================================================= */
+
+.vsg-page {
+  min-height: calc(100vh - 150px);
+  background-color: var(--voyago-bg, #e6e8ec);
+  display: flex;
+  align-items: center;
+  padding: 2rem 0;
+}
+
+.vsg-shell {
+  width: 100%;
+  max-width: 880px;
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  background-color: var(--voyago-surface, #ffffff);
+  border: 1px solid var(--voyago-border, #d4d8df);
+  border-radius: 22px;
+  box-shadow: 0 22px 50px rgba(17, 24, 39, 0.12);
+  overflow: hidden;
+  animation: vsgCardEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ===== Left Brand Panel ===== */
+.vsg-aside {
+  position: relative;
+  background: radial-gradient(circle at top right, rgba(214, 59, 76, 0.26), transparent 60%),
+    var(--voyago-ink, #181a1f);
+  color: #ffffff;
+  padding: 2.25rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  overflow: hidden;
+}
+
+.vsg-aside-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at bottom left, rgba(214, 59, 76, 0.14), transparent 55%);
+}
+
+.vsg-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: auto;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.vsg-emblem {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vsg-ring-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 255, 255, 0.28);
+  animation: vsgOrbitCW 16s linear infinite;
+  transition: border-color 0.3s ease;
+}
+
+.vsg-ring-outer::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--voyago-primary, #d63b4c);
+  transform: translateX(-50%);
+}
+
+.vsg-ring-inner {
+  position: absolute;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  animation: vsgOrbitCCW 22s linear infinite;
+}
+
+.vsg-plane-badge {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: var(--voyago-primary, #d63b4c);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    0 10px 24px rgba(214, 59, 76, 0.38);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vsg-plane-svg {
+  width: 30px;
+  height: 30px;
+  transform: rotate(45deg);
+  animation: vsgFloat 3.2s ease-in-out infinite;
+}
+
+.vsg-stage:hover .vsg-emblem,
+.vsg-stage:focus-visible .vsg-emblem {
+  transform: scale(1.06);
+}
+
+.vsg-stage:hover .vsg-ring-outer {
+  border-color: rgba(214, 59, 76, 0.7);
+  animation-duration: 6s;
+}
+
+.vsg-stage.vsg-flying .vsg-plane-svg {
+  animation: vsgTakeoff 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.vsg-wordmark-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  text-align: center;
+}
+
+.vsg-wordmark {
+  font-size: 1.05rem;
+  font-weight: 750;
+  letter-spacing: 0.24em;
+  color: #ffffff;
+}
+
+.vsg-submark {
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  color: #aeb7c4;
+}
+
+.vsg-highlights {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: auto 0 0;
+  padding: 0.9rem 1rem;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.82rem;
+  color: #d7dde6;
+}
+
+.vsg-highlights li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.vsg-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: rgba(214, 59, 76, 0.24);
+  color: #ff7a87;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Right Form Panel ===== */
+.vsg-form-pane {
+  padding: 2.2rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.vsg-head {
+  margin-bottom: 1.3rem;
+}
+
+.vsg-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--voyago-primary, #d63b4c);
+  background-color: rgba(214, 59, 76, 0.09);
+  border: 1px solid rgba(214, 59, 76, 0.22);
+  padding: 0.25rem 0.72rem;
+  border-radius: var(--voyago-radius-pill, 999px);
+  margin-bottom: 0.6rem;
+}
+
+.vsg-title {
+  font-size: 1.65rem;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  color: var(--voyago-ink, #181a1f);
+  margin: 0 0 0.25rem;
+}
+
+.vsg-subtitle {
+  font-size: 0.9rem;
+  color: var(--voyago-muted, #5f6672);
+  margin: 0;
+}
+
+/* Form Controls */
+.vsg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.92rem;
+}
+
+.vsg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.vsg-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--voyago-ink, #181a1f);
+  margin: 0;
+}
+
+.vsg-input-box {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.vsg-field-icon {
+  position: absolute;
+  left: 0.9rem;
+  top: 0.78rem;
+  width: 17px;
+  height: 17px;
+  color: var(--voyago-muted, #5f6672);
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.vsg-input {
+  width: 100%;
+  height: 44px;
+  background-color: var(--voyago-surface-subtle, #f4f5f7);
+  border: 1px solid var(--voyago-border, #d4d8df);
+  border-radius: 12px;
+  padding: 0.55rem 0.9rem 0.55rem 2.55rem;
+  font-size: 0.93rem;
+  color: var(--voyago-ink, #181a1f);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vsg-input-psw {
+  padding-right: 4.1rem;
+}
+
+.vsg-input::placeholder {
+  color: #8c939e;
+}
+
+.vsg-input:focus {
+  outline: none;
+  background-color: var(--voyago-surface, #ffffff);
+  border-color: var(--voyago-primary, #d63b4c);
+  box-shadow: 0 0 0 3px rgba(214, 59, 76, 0.14);
+}
+
+.vsg-input-box:focus-within .vsg-field-icon {
+  color: var(--voyago-primary, #d63b4c);
+}
+
+/* Bootstrap .was-validated integration */
+.was-validated .vsg-input:invalid {
+  border-color: #dc3545;
+  background-color: #fff8f8;
+}
+
+.was-validated .vsg-input:valid {
+  border-color: #198754;
+}
+
+.vsg-feedback {
+  width: 100%;
+  font-size: 0.78rem;
+  margin-top: 0.25rem;
+}
+
+/* Password Toggle Button */
+.vsg-toggle-btn {
+  position: absolute;
+  right: 0.45rem;
+  top: 0.42rem;
+  height: 30px;
+  padding: 0 0.65rem;
+  border: 1px solid var(--voyago-border, #d4d8df);
+  border-radius: 8px;
+  background-color: var(--voyago-surface, #ffffff);
+  color: var(--voyago-muted, #5f6672);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.vsg-toggle-btn:hover,
+.vsg-toggle-btn:focus-visible {
+  outline: none;
+  color: var(--voyago-primary, #d63b4c);
+  border-color: var(--voyago-primary, #d63b4c);
+}
+
+/* Submit Button */
+.vsg-submit {
+  margin-top: 0.35rem;
+  width: 100%;
+  height: 45px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--voyago-primary, #d63b4c);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--voyago-radius-pill, 999px);
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(214, 59, 76, 0.28);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vsg-submit svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s ease;
+}
+
+.vsg-submit:hover,
+.vsg-submit:focus-visible {
+  outline: none;
+  background-color: var(--voyago-primary-hover, #b52d3c);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(214, 59, 76, 0.36);
+}
+
+.vsg-submit:hover svg {
+  transform: translateX(3px);
+}
+
+/* Bottom Login Prompt */
+.vsg-switch {
+  margin-top: 1.25rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--voyago-border, #d4d8df);
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--voyago-muted, #5f6672);
+}
+
+.vsg-switch-link {
+  color: var(--voyago-primary, #d63b4c);
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 0.25rem;
+}
+
+.vsg-switch-link:hover {
+  color: var(--voyago-primary-hover, #b52d3c);
+  text-decoration: underline;
+}
+
+/* Keyframes */
+@keyframes vsgCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes vsgOrbitCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes vsgOrbitCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes vsgFloat {
+  0%, 100% { transform: rotate(45deg) translateY(0); }
+  50% { transform: rotate(45deg) translateY(-4px); }
+}
+
+@keyframes vsgTakeoff {
+  0% {
+    transform: rotate(45deg) translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  45% {
+    transform: rotate(45deg) translate(0, -44px) scale(0.85);
+    opacity: 0;
+  }
+  50% {
+    transform: rotate(45deg) translate(0, 44px) scale(0.85);
+    opacity: 0;
+  }
+  100% {
+    transform: rotate(45deg) translate(0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 767.98px) {
+  .vsg-shell {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+  }
+
+  .vsg-aside {
+    padding: 1.6rem 1.25rem;
+  }
+
+  .vsg-highlights {
+    display: none;
+  }
+
+  .vsg-form-pane {
+    padding: 1.75rem 1.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vsg-shell,
+  .vsg-ring-outer,
+  .vsg-ring-inner,
+  .vsg-plane-svg {
+    animation: none;
+  }
+}

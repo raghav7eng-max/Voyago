@@ -1,69 +1,177 @@
 <% layout("/layouts/boilerplate") %>
 
-<link rel="stylesheet" href="/css/auth.css" />
+<main class="vsg-page">
+  <div class="container d-flex justify-content-center align-items-center">
+    <div class="vsg-shell">
+      <!-- Left Dark Brand Panel -->
+      <aside class="vsg-aside">
+        <div class="vsg-aside-glow" aria-hidden="true"></div>
 
-<div class="voyago-auth-wrapper">
-  <div class="voyago-card">
-    <div class="voyago-brand">
-      <h2>Voyago</h2>
-      <p>Create an account to start exploring.</p>
-    </div>
+        <div
+          class="vsg-stage"
+          id="vsgBrandStage"
+          role="button"
+          tabindex="0"
+          aria-label="Voyago emblem — click to launch"
+        >
+          <div class="vsg-emblem">
+            <span class="vsg-ring-outer" aria-hidden="true"></span>
+            <span class="vsg-ring-inner" aria-hidden="true"></span>
+            <span class="vsg-plane-badge">
+              <svg
+                class="vsg-plane-svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
+              </svg>
+            </span>
+          </div>
 
-    <form action="/signup" method="post" class="needs-validation">
-      <div class="voyago-form-group">
-        <label for="usr">Username</label>
-        <input
-          type="text"
-          name="username"
-          id="usr"
-          placeholder="Choose a username"
-          autocomplete="username"
-          required
-        />
-      </div>
-
-      <div class="voyago-form-group">
-        <label for="eml">Email</label>
-        <input
-          type="email"
-          name="email"
-          id="eml"
-          placeholder="Enter your email"
-          autocomplete="email"
-          required
-        />
-      </div>
-
-      <div class="voyago-form-group">
-        <label for="psw">Password</label>
-        <div class="voyago-input-wrap">
-          <input
-            type="password"
-            name="password"
-            id="psw"
-            class="voyago-password-input"
-            placeholder="Create a password"
-            autocomplete="new-password"
-            required
-          />
-          <button
-            type="button"
-            class="voyago-toggle-psw"
-            id="togglePassword"
-            aria-label="Show password"
-          >
-            Show
-          </button>
+          <div class="vsg-wordmark-wrap">
+            <span class="vsg-wordmark">VOYAGO</span>
+            <span class="vsg-submark">A Maverick Travel Product</span>
+          </div>
         </div>
-      </div>
 
-      <button type="submit" class="voyago-submit-btn">Sign up</button>
-    </form>
+        <ul class="vsg-highlights">
+          <li>
+            <span class="vsg-check" aria-hidden="true">&#10003;</span>
+            <span>List cottages, lofts &amp; villas in minutes</span>
+          </li>
+          <li>
+            <span class="vsg-check" aria-hidden="true">&#10003;</span>
+            <span>Rate stays &amp; share honest guest reviews</span>
+          </li>
+          <li>
+            <span class="vsg-check" aria-hidden="true">&#10003;</span>
+            <span>Transparent INR pricing with zero clutter</span>
+          </li>
+        </ul>
+      </aside>
 
-    <div class="voyago-footer-link">
-      Already have an account? <a href="/login">Log in</a>
+      <!-- Right Form Panel -->
+      <section class="vsg-form-pane">
+        <div class="vsg-head">
+          <span class="vsg-badge">Join Voyago</span>
+          <h1 class="vsg-title">Create your account</h1>
+          <p class="vsg-subtitle">Sign up to explore curated stays or host your own property.</p>
+        </div>
+
+        <form action="/signup" method="post" class="vsg-form needs-validation" novalidate>
+          <div class="vsg-field">
+            <label for="usr" class="vsg-label">Username</label>
+            <div class="vsg-input-box">
+              <svg
+                class="vsg-field-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="8" r="4" />
+                <path stroke-linecap="round" d="M4 20c1.8-3.6 5-5.5 8-5.5s6.2 1.9 8 5.5" />
+              </svg>
+              <input
+                type="text"
+                name="username"
+                id="usr"
+                class="vsg-input"
+                placeholder="Choose a username"
+                autocomplete="username"
+                required
+              />
+              <div class="invalid-feedback vsg-feedback">Please choose a username.</div>
+            </div>
+          </div>
+
+          <div class="vsg-field">
+            <label for="eml" class="vsg-label">Email</label>
+            <div class="vsg-input-box">
+              <svg
+                class="vsg-field-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6" />
+              </svg>
+              <input
+                type="email"
+                name="email"
+                id="eml"
+                class="vsg-input"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required
+              />
+              <div class="invalid-feedback vsg-feedback">Please enter a valid email address.</div>
+            </div>
+          </div>
+
+          <div class="vsg-field">
+            <label for="psw" class="vsg-label">Password</label>
+            <div class="vsg-input-box">
+              <svg
+                class="vsg-field-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <rect x="4" y="11" width="16" height="9" rx="2.5" />
+                <path stroke-linecap="round" d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>
+              <input
+                type="password"
+                name="password"
+                id="psw"
+                class="vsg-input vsg-input-psw"
+                placeholder="Create a password"
+                autocomplete="new-password"
+                minlength="6"
+                required
+              />
+              <button
+                type="button"
+                class="vsg-toggle-btn"
+                id="togglePassword"
+                aria-label="Show password"
+              >
+                Show
+              </button>
+              <div class="invalid-feedback vsg-feedback">
+                Please create a password (at least 6 characters).
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="vsg-submit">
+            <span>Sign up</span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+            </svg>
+          </button>
+        </form>
+
+        <div class="vsg-switch">
+          <span>Already have an account?</span>
+          <a href="/login" class="vsg-switch-link">Log in</a>
+        </div>
+      </section>
     </div>
   </div>
-</div>
+</main>
 
-<script src="/js/auth.js"></script>

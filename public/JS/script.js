@@ -207,3 +207,92 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Show / Hide password toggle
+  const passwordInput = document.getElementById("psw");
+  const toggleBtn = document.getElementById("togglePassword");
+
+  if (passwordInput && toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      const isHidden = passwordInput.type === "password";
+      passwordInput.type = isHidden ? "text" : "password";
+      toggleBtn.textContent = isHidden ? "Hide" : "Show";
+      toggleBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+    });
+  }
+
+  // 2. Interactive plane takeoff on emblem click
+  const brandStage = document.getElementById("vlgBrandStage");
+  if (brandStage) {
+    const triggerTakeoff = () => {
+      if (brandStage.classList.contains("vlg-flying")) return;
+      brandStage.classList.add("vlg-flying");
+      setTimeout(() => brandStage.classList.remove("vlg-flying"), 820);
+    };
+
+    brandStage.addEventListener("click", triggerTakeoff);
+    brandStage.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        triggerTakeoff();
+      }
+    });
+  }
+
+  // 3. Bootstrap client-side validation
+  const forms = document.querySelectorAll(".vlg-form.needs-validation");
+  forms.forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      form.classList.add("was-validated");
+    });
+  });
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Show / Hide password toggle
+  const passwordInput = document.getElementById("psw");
+  const toggleBtn = document.getElementById("togglePassword");
+
+  if (passwordInput && toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      const isHidden = passwordInput.type === "password";
+      passwordInput.type = isHidden ? "text" : "password";
+      toggleBtn.textContent = isHidden ? "Hide" : "Show";
+      toggleBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+    });
+  }
+
+  // 2. Interactive plane takeoff on emblem click
+  const brandStage = document.getElementById("vsgBrandStage");
+  if (brandStage) {
+    const triggerTakeoff = () => {
+      if (brandStage.classList.contains("vsg-flying")) return;
+      brandStage.classList.add("vsg-flying");
+      setTimeout(() => brandStage.classList.remove("vsg-flying"), 820);
+    };
+
+    brandStage.addEventListener("click", triggerTakeoff);
+    brandStage.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        triggerTakeoff();
+      }
+    });
+  }
+
+  // 3. Bootstrap client-side validation
+  const forms = document.querySelectorAll(".vsg-form.needs-validation");
+  forms.forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      form.classList.add("was-validated");
+    });
+  });
+});
